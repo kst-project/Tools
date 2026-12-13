@@ -4,30 +4,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор ИМТ</title>
+    <title>Калькулятор ИМТ — KST Tools</title>
+    <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/NOF7351/KST-Tools/refs/heads/main/Resourses/logo.png">
     <style>
+        :root {
+            --bg: #2c3e50;
+            --surface: #34495e;
+            --surface-hover: #3d566e;
+            --surface-light: #ecf0f1;
+            --text: #ffffff;
+            --text-muted: #bdc3c7;
+            --text-dark: #2c3e50;
+            --accent-blue: #2980b9;
+            --accent-blue-active: #1f618d;
+            --accent-green: #27ae60;
+            --accent-green-hover: #219150;
+            --accent-red: #e74c3c;
+            --accent-red-hover: #c0392b;
+            --accent-gray: #7f8c8d;
+            --accent-gray-hover: #5d6d6e;
+            --radius: 8px;
+            --radius-sm: 5px;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f0f2f5;
+            font-family: sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+            align-items: flex-start;
         }
 
-        .card {
-            background: white;
+        .container {
+            background: var(--surface);
             padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius);
             width: 100%;
-            max-width: 380px;
-            text-align: center;
-            position: relative;
+            max-width: 420px;
+            box-shadow: var(--shadow);
         }
 
+        /* ---------- Шапка ---------- */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .brand .subtitle {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .modes {
+            display: flex;
+            gap: 6px;
+            background: #2f4258;
+            padding: 4px;
+            border-radius: var(--radius-sm);
+        }
+
+        .mode-btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .mode-btn:hover {
+            color: var(--text);
+        }
+
+        .mode-btn.active {
+            background: var(--accent-blue);
+            color: var(--text);
+        }
+
+        /* ---------- Заголовок ---------- */
+        h2 {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- Поля ввода ---------- */
         .input-group {
             margin-bottom: 1.2rem;
             text-align: left;
@@ -36,39 +140,81 @@
         label {
             display: block;
             margin-bottom: 0.5rem;
-            color: #636e72;
+            color: var(--text-muted);
             font-weight: 600;
+            font-size: 0.9rem;
         }
 
         input {
             width: 100%;
             padding: 12px;
-            border: 2px solid #dfe6e9;
-            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
             box-sizing: border-box;
             font-size: 16px;
             outline: none;
+            background: #2f4258;
+            color: var(--text);
+            font-family: inherit;
+            transition: border-color 0.15s ease;
         }
 
+        input::placeholder {
+            color: #7f8c9e;
+        }
+
+        input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* ---------- Кнопки ---------- */
         button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             width: 100%;
             padding: 15px;
-            background: #0984e3;
-            color: white;
+            background: var(--accent-blue);
+            color: var(--text);
             border: none;
-            border-radius: 10px;
+            border-radius: var(--radius-sm);
             font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: background 0.2s;
+            font-family: inherit;
         }
 
+        button:hover {
+            background: var(--accent-blue-active);
+        }
+
+        button.secondary {
+            background: var(--accent-gray);
+            font-size: 14px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        button.secondary:hover {
+            background: var(--accent-gray-hover);
+        }
+
+        button svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ---------- Результат ---------- */
         #result-container {
             margin-top: 1.5rem;
             display: none;
             padding: 1.5rem;
-            border-radius: 12px;
+            border-radius: var(--radius-sm);
             text-align: center;
+            color: var(--text-dark);
         }
 
         .bmi-value {
@@ -77,15 +223,21 @@
             line-height: 1;
         }
 
-        #tableBtn {
-            background: #636e72;
-            margin-top: 15px;
-            font-size: 14px;
-            padding: 10px;
-            display: none;
+        #bmiStatus {
+            font-weight: 600;
+            margin: 10px 0;
         }
 
-        /* --- МОДАЛЬНОЕ ОКНО --- */
+        .ideal-weight-box {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            font-weight: 700;
+        }
+
+        /* ---------- Модальное окно ---------- */
         .modal {
             display: none;
             position: fixed;
@@ -94,8 +246,7 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
+            background-color: rgba(0, 0, 0, 0.85);
             justify-content: center;
             align-items: center;
             opacity: 0;
@@ -115,12 +266,10 @@
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* Состояние открытого контента */
         .modal.show .modal-content {
             transform: scale(1);
         }
 
-        /* Состояние закрытия контента */
         .modal.closing .modal-content {
             transform: scale(0.5);
             opacity: 0;
@@ -133,24 +282,44 @@
         .modal-content img {
             width: 100%;
             height: auto;
-            border-radius: 10px;
+            border-radius: var(--radius-sm);
         }
 
         .close-modal {
             position: absolute;
             top: -45px;
             right: 0;
-            color: white;
+            color: var(--text);
             font-size: 40px;
             cursor: pointer;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.15s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 20px 12px; }
+            .container { padding: 1.25rem; }
+            header { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 
 <body>
+    <div class="container">
+        
 
-    <div class="card">
         <h2>Калькулятор ИМТ</h2>
+
         <div class="input-group">
             <label>Вес (кг)</label>
             <input type="number" id="weight" placeholder="Например: 80">
@@ -159,26 +328,30 @@
             <label>Рост (см)</label>
             <input type="number" id="height" placeholder="Например: 180">
         </div>
-        <button onclick="calculateBMI()">Рассчитать</button>
+        <button onclick="calculateBMI()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            Рассчитать
+        </button>
 
         <div id="result-container">
             <span class="bmi-value" id="bmiValue">0</span>
-            <div id="bmiStatus" style="font-weight: 600; margin: 10px 0;">Статус</div>
+            <div id="bmiStatus">Статус</div>
             <div class="ideal-weight-box" id="idealBox">
                 Идеальный ИМТ: <span class="highlight">22.0</span><br>
-                Ваш идеальный вес: <span id="idealWeight" class="highlight">0</span> кг<br>
-                
+                Ваш идеальный вес: <span id="idealWeight" class="highlight">0</span> кг
             </div>
         </div>
 
-        <button id="tableBtn" onclick="openModal()">Показать таблицу ИМТ</button>
+        <button id="tableBtn" class="secondary" onclick="openModal()" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            Показать таблицу ИМТ
+        </button>
     </div>
 
     <div id="bmiModal" class="modal" onclick="closeModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <span class="close-modal" onclick="closeModal()">&times;</span>
-            <img src="https://raw.githubusercontent.com/NOF7351/KST-Tools/refs/heads/main/Resourses/IMT_Tablica.png"
-                alt="Таблица ИМТ">
+            <img src="https://raw.githubusercontent.com/NOF7351/KST-Tools/refs/heads/main/Resourses/IMT_Tablica.png" alt="Таблица ИМТ">
         </div>
     </div>
 
@@ -197,9 +370,9 @@
 
             const res = document.getElementById('result-container');
             res.style.display = 'block';
-            document.getElementById('tableBtn').style.display = 'block';
+            document.getElementById('tableBtn').style.display = 'flex';
 
-            let color = bmi < 18.5 ? "#ffeaa7" : bmi <= 24.9 ? "#55efc4" : bmi <= 29.9 ? "#fab1a0" : "#ff7675";
+            let color = bmi < 18.5 ? "#f1c40f" : bmi <= 24.9 ? "#27ae60" : bmi <= 29.9 ? "#e67e22" : "#e74c3c";
             res.style.backgroundColor = color;
             document.getElementById('bmiStatus').innerText = bmi < 18.5 ? "Дефицит" : bmi <= 24.9 ? "Норма" : bmi <= 29.9 ? "Лишний вес" : "Ожирение";
         }
@@ -208,7 +381,6 @@
 
         function openModal() {
             modal.style.display = 'flex';
-            // Небольшая задержка, чтобы браузер успел применить display: flex перед началом анимации
             setTimeout(() => {
                 modal.classList.add('show');
             }, 10);
@@ -218,7 +390,6 @@
             modal.classList.add('closing');
             modal.classList.remove('show');
 
-            // Ждем завершения анимации (300мс), прежде чем полностью убрать элемент
             setTimeout(() => {
                 modal.style.display = 'none';
                 modal.classList.remove('closing');
@@ -230,6 +401,5 @@
         });
     </script>
 </body>
-
 
 </html>
