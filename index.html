@@ -5,23 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KST Tools — Полезные инструменты</title>
     <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/NOF7351/KST-Tools/refs/heads/main/Resourses/logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f6f7f9;
-            --surface: #ffffff;
-            --text: #1a1d23;
-            --text-muted: #5f6672;
-            --border: #e4e7ec;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
-            --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
-            --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
-            --radius: 12px;
-            --radius-sm: 8px;
+            --bg: #2c3e50;
+            --surface: #34495e;
+            --surface-hover: #3d566e;
+            --surface-light: #ecf0f1;
+            --text: #ffffff;
+            --text-muted: #bdc3c7;
+            --text-dark: #2c3e50;
+            --accent-blue: #2980b9;
+            --accent-blue-active: #1f618d;
+            --accent-green: #27ae60;
+            --accent-green-hover: #219150;
+            --radius: 8px;
+            --radius-sm: 5px;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
 
         * {
@@ -31,102 +30,94 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
             min-height: 100vh;
-            padding: 48px 20px;
+            padding: 40px 20px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
+            align-items: flex-start;
         }
 
         .container {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: var(--radius);
             width: 100%;
-            max-width: 560px;
+            max-width: 400px;
+            box-shadow: var(--shadow);
         }
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
         }
 
         header .logo {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
             object-fit: cover;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-md);
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
 
         h1 {
-            font-size: 1.875rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
         .subtitle {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.85rem;
         }
 
         .tools {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
-        /* Общий стиль карточек и ссылок */
+        /* Общий стиль карточек */
         .tool-link,
         .dropdown {
             display: block;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-            position: relative;
+            background: #3d566e;
+            border-radius: var(--radius-sm);
+            overflow: visible;
+            transition: background 0.15s ease;
         }
 
         .tool-link:hover,
         .dropdown:hover {
-            box-shadow: var(--shadow-md);
-            border-color: #d0d5dd;
+            background: var(--surface-hover);
         }
 
-        /* Прямые ссылки-карточки */
+        /* Прямые ссылки */
         .tool-link {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 20px;
+            padding: 14px 16px;
             text-decoration: none;
             color: var(--text);
-            font-weight: 500;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .tool-link::after {
             content: '→';
             color: var(--text-muted);
-            font-size: 1.1rem;
             transition: transform 0.2s ease, color 0.2s ease;
-            margin-left: 12px;
         }
 
         .tool-link:hover::after {
             transform: translateX(4px);
-            color: var(--accent);
+            color: var(--surface-light);
         }
 
         /* --- Dropdown --- */
-        .dropdown {
-            overflow: visible;
-        }
-
         .dropdown #menu {
             display: none;
         }
@@ -135,32 +126,30 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 20px;
+            padding: 14px 16px;
             cursor: pointer;
-            border-radius: var(--radius);
             user-select: none;
-            font-weight: 500;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--text);
+            border-radius: var(--radius-sm);
             transition: background 0.15s ease;
         }
 
         .dropdown-header:hover {
-            background: #fafbfc;
+            background: var(--surface-hover);
         }
 
         .dropdown-header .arrow {
             color: var(--text-muted);
-            font-size: 0.7rem;
-            transition: transform 0.25s ease, color 0.2s ease;
+            font-size: 0.65rem;
+            width: 26px;
+            height: 26px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            background: #f2f4f7;
-            cursor: pointer;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, color 0.2s ease;
         }
 
         .dropdown-header .arrow::after {
@@ -169,20 +158,20 @@
 
         .dropdown #menu:checked ~ .dropdown-header .arrow {
             transform: rotate(180deg);
+            color: var(--surface-light);
         }
 
         .dropdown #menu:checked ~ .dropdown-header {
             border-bottom-left-radius: 0;
             border-bottom-right-radius: 0;
-            border-bottom: 1px solid var(--border);
-            background: #fafbfc;
+            background: var(--surface-hover);
         }
 
-        /* Список dropdown */
+        /* Список */
         .dropdown .-list {
             display: none;
-            background: var(--surface);
-            border-radius: 0 0 var(--radius) var(--radius);
+            background: #2f4258;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
             overflow: hidden;
         }
 
@@ -200,12 +189,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 13px 20px;
+            padding: 12px 16px;
             text-decoration: none;
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
             transition: background 0.15s ease, color 0.15s ease;
-            border-top: 1px solid var(--border);
         }
 
         .dropdown .-list a:first-child {
@@ -217,11 +206,11 @@
             opacity: 0;
             transform: translateX(-6px);
             transition: opacity 0.15s ease, transform 0.15s ease;
-            color: var(--accent);
+            color: var(--accent-green);
         }
 
         .dropdown .-list a:hover {
-            background: #f8f9fb;
+            background: rgba(255, 255, 255, 0.05);
             color: var(--text);
         }
 
@@ -230,38 +219,40 @@
             transform: translateX(0);
         }
 
-        /* Кнопка выбора */
-        .dropdown-header .label-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+        /* Кнопка «на главную» / декоративная */
+        .action-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: var(--accent-green);
+            color: var(--text);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
             cursor: pointer;
+            transition: background 0.15s ease;
         }
 
-        /* Разделитель */
-        .divider {
-            height: 1px;
-            background: var(--border);
-            margin: 8px 0;
+        .action-btn:hover {
+            background: var(--accent-green-hover);
         }
 
-        /* Адаптив */
-        @media (max-width: 480px) {
-            body { padding: 28px 16px; }
-            h1 { font-size: 1.5rem; }
-            .tool-link, .dropdown-header { padding: 14px 16px; }
-            .dropdown .-list a { padding: 12px 16px; }
-        }
-
-        /* Фокус для доступности */
+        /* Фокус */
         .tool-link:focus-visible,
-        .dropdown-header:focus-visible {
-            outline: 2px solid var(--accent);
+        .dropdown-header:focus-visible,
+        .action-btn:focus-visible {
+            outline: 2px solid var(--accent-blue);
             outline-offset: 2px;
         }
-        label:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
+
+        @media (max-width: 480px) {
+            body { padding: 24px 14px; }
+            .container { padding: 1.5rem; }
+            h1 { font-size: 1.25rem; }
         }
     </style>
 </head>
@@ -288,11 +279,12 @@
                 </div>
             </div>
 
-            <!-- Прямые ссылки -->
             <a href="https://kst-project.github.io/Tools/bmi-calculator" class="tool-link">Калькулятор ИМТ</a>
             <a href="https://kst-project.github.io/Tools/text-analyzer" class="tool-link">Анализатор текста</a>
             <a href="https://kst-project.github.io/Tools/password-generator" class="tool-link">Генератор паролей</a>
         </div>
+
+        
     </div>
 </body>
 </html>
