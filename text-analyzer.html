@@ -235,14 +235,6 @@
             background: var(--accent-gray-hover);
         }
 
-        button.active {
-            background: var(--accent-green);
-        }
-
-        button.active:hover {
-            background: var(--accent-green-hover);
-        }
-
         button svg {
             width: 16px;
             height: 16px;
@@ -264,23 +256,16 @@
             border-color: var(--accent-blue);
         }
 
-        /* ---------- Режим сверки ---------- */
-        .compare-section {
+        /* ---------- Секции режимов ---------- */
+        .view {
             display: none;
-            margin-top: 1.5rem;
         }
 
-        .compare-section.visible {
+        .view.visible {
             display: block;
         }
 
-        .compare-section h3 {
-            margin: 0 0 10px 0;
-            color: var(--text);
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
-
+        /* ---------- Режим сверки ---------- */
         .compare-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -366,48 +351,40 @@
                 </h1>
             </div>
             <div class="modes">
-                <a href="https://kst-project.github.io/Tools/" class="mode-btn" style="text-decoration:none;">Обычный</a>
-                <button class="mode-btn active" type="button">Анализатор текста</button>
+                <button class="mode-btn active" type="button" data-mode="normal">Обычный</button>
+                <button class="mode-btn" type="button" data-mode="compare">Сверка текстов</button>
             </div>
         </header>
 
-        <h2>Анализатор Текста</h2>
+        <!-- ===== РЕЖИМ: ОБЫЧНЫЙ ===== -->
+        <div class="view visible" id="view-normal">
+            <h2>Анализатор Текста</h2>
 
-        <!-- Основное поле ввода -->
-        <textarea id="inputText" placeholder="Вставьте или начните печатать текст здесь..."></textarea>
+            <textarea id="inputText" placeholder="Вставьте или начните печатать текст здесь..."></textarea>
 
-        <!-- Статистика -->
-        <div class="stats">
-            <div class="stat-box"><span id="words" class="stat-val">0</span><span class="stat-label">Слов</span></div>
-            <div class="stat-box"><span id="chars" class="stat-val">0</span><span class="stat-label">Символов</span></div>
-            <div class="stat-box"><span id="noSpace" class="stat-val">0</span><span class="stat-label">Без пробелов</span></div>
-            <div class="stat-box"><span id="readTime" class="stat-val">0 с</span><span class="stat-label">Время чтения</span></div>
+            <div class="stats">
+                <div class="stat-box"><span id="words" class="stat-val">0</span><span class="stat-label">Слов</span></div>
+                <div class="stat-box"><span id="chars" class="stat-val">0</span><span class="stat-label">Символов</span></div>
+                <div class="stat-box"><span id="noSpace" class="stat-val">0</span><span class="stat-label">Без пробелов</span></div>
+                <div class="stat-box"><span id="readTime" class="stat-val">0 с</span><span class="stat-label">Время чтения</span></div>
+            </div>
+
+            <div class="toolbar">
+                <button id="speakBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    Озвучить текст
+                </button>
+                <button id="stopBtn" class="danger" disabled>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                    Остановить
+                </button>
+                <select id="voiceSelect" title="Выберите голос"></select>
+            </div>
         </div>
 
-        <!-- Панель инструментов: озвучивание -->
-        <div class="toolbar">
-            <button id="speakBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                Озвучить текст
-            </button>
-            <button id="stopBtn" class="danger" disabled>
-                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
-                Остановить
-            </button>
-            <select id="voiceSelect" title="Выберите голос"></select>
-        </div>
-
-        <!-- Кнопка переключения режима сверки -->
-        <div class="toolbar">
-            <button id="toggleCompareBtn" class="secondary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></svg>
-                Режим сверки текстов
-            </button>
-        </div>
-
-        <!-- Секция сверки текстов -->
-        <div class="compare-section" id="compareSection">
-            <h3>Сверка двух текстов</h3>
+        <!-- ===== РЕЖИМ: СВЕРКА ТЕКСТОВ ===== -->
+        <div class="view" id="view-compare">
+            <h2>Сверка двух текстов</h2>
             <div class="compare-grid">
                 <textarea id="textA" placeholder="Первый текст (оригинал)..."></textarea>
                 <textarea id="textB" placeholder="Второй текст (для сравнения)..."></textarea>
@@ -431,6 +408,26 @@
     </div>
 
     <script>
+        /* ======================== ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ ======================== */
+        const modeBtns = document.querySelectorAll('.mode-btn');
+        const viewNormal = document.getElementById('view-normal');
+        const viewCompare = document.getElementById('view-compare');
+
+        modeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const mode = btn.dataset.mode;
+                if (mode === 'normal') {
+                    viewNormal.classList.add('visible');
+                    viewCompare.classList.remove('visible');
+                } else {
+                    viewNormal.classList.remove('visible');
+                    viewCompare.classList.add('visible');
+                }
+            });
+        });
+
         /* ======================== АНАЛИЗАТОР ======================== */
         const textInput = document.getElementById('inputText');
         textInput.addEventListener('input', () => {
@@ -522,23 +519,12 @@
         });
 
         /* ======================== СВЕРКА ТЕКСТОВ ======================== */
-        const toggleCompareBtn = document.getElementById('toggleCompareBtn');
-        const compareSection = document.getElementById('compareSection');
         const textA = document.getElementById('textA');
         const textB = document.getElementById('textB');
         const compareBtn = document.getElementById('compareBtn');
         const clearCompareBtn = document.getElementById('clearCompareBtn');
         const diffResult = document.getElementById('diffResult');
         const diffLegend = document.getElementById('diffLegend');
-
-        toggleCompareBtn.addEventListener('click', () => {
-            compareSection.classList.toggle('visible');
-            const visible = compareSection.classList.contains('visible');
-            toggleCompareBtn.classList.toggle('active', visible);
-            toggleCompareBtn.innerHTML = visible
-                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></svg> Скрыть режим сверки'
-                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></svg> Режим сверки текстов';
-        });
 
         function diffWords(a, b) {
             const n = a.length, m = b.length;
